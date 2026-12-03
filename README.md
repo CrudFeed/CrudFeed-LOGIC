@@ -37,7 +37,7 @@ All standardized, no shortcuts. Single source of truth for the domain.
 
 <br>
 
-**How work Logic and Data libraries**
+**How work Data, Logic and Protocol libraries**
 
 ```
  ┌──────────────────────────────────────────────┐
@@ -89,7 +89,7 @@ mvn clean install
 
 ## 🏗️ Module Structure
 ```
-src/main/java/org/crudfeed/core/
+src/main/java/org/crudfeed/logic/
 ├── service/          ← Business logic services
 └── util/             ← Utilities (PasswordUtil)
 ```
