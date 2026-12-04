@@ -69,7 +69,7 @@ public class ModService {
     }
 
     public String modDeleteOrRestoreAccount(long modId, long targetId, String action) {
-        if (modId <= 0 || targetId <= 0) {
+        if (modId <= 0 || targetId <= 0 || action == null) {
             return "Something went wrong!";
         }
 
@@ -93,7 +93,7 @@ public class ModService {
             return "Something went wrong!";
         }
 
-        if (!mod.getRole().hasAtLeast(Role.MODERATOR) || !mod.getRole().hasHigherThan(target.getRole())) {
+        if (!mod.getRole().hasAtLeast(Role.ADMIN) || !mod.getRole().hasHigherThan(target.getRole())) {
             return "Access denied!";
         }
 
@@ -107,7 +107,7 @@ public class ModService {
         }
 
         return actionLowerCase.equals("delete")
-                ? "Successfully delete!"
+                ? "Successfully deleted!"
                 : "Successfully restored!";
     }
 
@@ -161,7 +161,7 @@ public class ModService {
             );
         }
 
-        return new ModActionRoleResultResponseDto(true, "Successfully " + actionLowerCase + "ed!", dto);
+        return new ModActionRoleResultResponseDto(true, "Successfully " + actionLowerCase + "d!", dto);
     }
 
     public String modDeleteOrRestorePost(long modId, long targetId, String action) {
@@ -238,7 +238,13 @@ public class ModService {
         }
 
         if (modRole == Role.OWNER) {
-            return targetRole == Role.USER ? Role.MODERATOR : Role.ADMIN;
+            if (targetRole == Role.USER) {
+                return Role.MODERATOR;
+            }
+            if (targetRole == Role.MODERATOR) {
+                return Role.ADMIN;
+            }
+            return null;
         }
 
         if (modRole == Role.ADMIN && targetRole == Role.USER) {
