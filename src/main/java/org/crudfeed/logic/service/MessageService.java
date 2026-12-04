@@ -19,7 +19,7 @@ public class MessageService {
 
 
     public String sendMessage(long senderId, long receiverId, String content) {
-        if (senderId <= 0 || receiverId <= 0 || senderId == receiverId) {
+        if (senderId <= 0 || receiverId <= 0) {
             return "Invalid sender or receiver!";
         }
         if (content == null || content.isBlank()) {
@@ -38,7 +38,7 @@ public class MessageService {
     }
 
     public List<ViewMessagesResponseDto> viewMessages(long senderId, long receiverId) {
-        if (receiverId <= 0) {
+        if (receiverId < 0) {
             return List.of();
         }
 
