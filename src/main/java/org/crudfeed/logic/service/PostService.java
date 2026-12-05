@@ -59,7 +59,13 @@ public class PostService {
                 : "Could not delete post!";
     }
 
-    public List<ViewPostRequestDto> viewFeed() { return postRepository.viewFeed(); }
+    public List<ViewPostRequestDto> viewFeed() {
+        return postRepository.viewFeed();
+    }
+
+    public List<ViewPostRequestDto> viewFeed(long oldestPostId) {
+        return postRepository.viewFeed(oldestPostId);
+    }
 
     public List<ViewPostRequestDto> showUserPostsById(long userId) {
         if (userId <= 0) {
